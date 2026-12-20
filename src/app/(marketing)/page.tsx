@@ -5,6 +5,7 @@ import { ProductTour } from "@/components/marketing/product-tour";
 import { Journey } from "@/components/marketing/journey";
 import { DashboardPreview } from "@/components/marketing/dashboard-preview";
 import { CardsShowcase } from "@/components/marketing/cards-showcase";
+import { TransferDemo } from "@/components/marketing/transfer-demo";
 import "@/styles/marketing/site-nav.css";
 import "@/styles/marketing/hero.css";
 import "@/styles/marketing/balance.css";
@@ -12,6 +13,7 @@ import "@/styles/marketing/product-tour.css";
 import "@/styles/marketing/journey.css";
 import "@/styles/marketing/dashboard-preview.css";
 import "@/styles/marketing/cards-showcase.css";
+import "@/styles/marketing/transfer-demo.css";
 
 export default function HomePage() {
   return (
@@ -24,6 +26,7 @@ export default function HomePage() {
       <Journey />
       <DashboardPreview />
       <CardsShowcase />
+      <TransferDemo />
       </main>
 
     </div>
