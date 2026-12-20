@@ -1,3 +1,20 @@
+import type { Metadata } from "next";
+import { brand } from "@/config/brand";
+import { siteUrl } from "@/config/site";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: brand.name + " | " + brand.tagline,
+  description: "Explore the " + brand.name + " banking concept, including accounts, payments, cards and savings.",
+  openGraph: {
+    title: brand.name + " | " + brand.tagline,
+    description: "Explore the " + brand.name + " banking concept.",
+    url: "/",
+    type: "website",
+    images: [{ url: "/og-placeholder.png", width: 1200, height: 630, alt: brand.name + " landing page preview" }],
+  },
+};
+
 import { SiteNav } from "@/components/marketing/site-nav";
 import { Hero } from "@/components/marketing/hero";
 import { BalanceSection } from "@/components/marketing/balance";
