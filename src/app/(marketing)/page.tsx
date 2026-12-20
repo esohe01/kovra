@@ -8,6 +8,7 @@ import { CardsShowcase } from "@/components/marketing/cards-showcase";
 import { TransferDemo } from "@/components/marketing/transfer-demo";
 import { Products } from "@/components/marketing/products";
 import { HowItWorks } from "@/components/marketing/how-it-works";
+import { Trust } from "@/components/marketing/trust";
 import "@/styles/marketing/site-nav.css";
 import "@/styles/marketing/hero.css";
 import "@/styles/marketing/balance.css";
@@ -18,6 +19,7 @@ import "@/styles/marketing/cards-showcase.css";
 import "@/styles/marketing/transfer-demo.css";
 import "@/styles/marketing/products.css";
 import "@/styles/marketing/how-it-works.css";
+import "@/styles/marketing/trust.css";
 
 export default function HomePage() {
   return (
@@ -33,6 +35,7 @@ export default function HomePage() {
       <TransferDemo />
       <Products />
       <HowItWorks />
+      <Trust />
       </main>
 
     </div>
