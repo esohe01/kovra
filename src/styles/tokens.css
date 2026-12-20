@@ -1,0 +1,97 @@
+:root {
+  /* Landing */
+  --ink-950: #070b1a;
+  --ink-900: #0c1228;
+  --ink-800: #141c3a;
+  --line: rgba(255, 255, 255, 0.08);
+  --text-hi: #f2f5ff;
+  --text-mid: #a9b3d6;
+  --text-lo: #6b7599;
+  --blue-500: #3b5bff;
+  --violet-500: #7a5cff;
+  --glow: rgba(59, 91, 255, 0.35);
+
+  /* Dashboard */
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef1f8;
+  --border: #e2e6f0;
+  --ink: #0e1530;
+  --ink-mid: #4b5578;
+  --ink-lo: #8089a8;
+  --accent: #3b5bff;
+  --lime-300: #d6f26b;
+  --lime-500: #b7db2e;
+
+  /* Semantic */
+  --success: #17a673;
+  --warning: #e8a317;
+  --danger: #e5484d;
+
+  /* Spacing and layout */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --gutter-mobile: 16px;
+  --gutter-tablet: 24px;
+  --container-max: 1200px;
+  --radius-small: 12px;
+  --radius-large: 20px;
+  --radius-pill: 999px;
+  --grid-mobile: 4;
+  --grid-desktop: 12;
+
+  /* Typography */
+  --font-body: var(--font-inter, ui-sans-serif), system-ui, sans-serif;
+  --font-display: var(--font-sora, ui-sans-serif), system-ui, sans-serif;
+  --text-body: 16px;
+  --text-caption: 12px;
+  --text-label: 13px;
+  --h1-min: 40px;
+  --h1-max: 72px;
+  --h2-min: 28px;
+  --h2-max: 44px;
+  --h3-min: 20px;
+  --h3-max: 24px;
+  --balance-min: 36px;
+  --balance-max: 48px;
+  --display-tracking: -0.02em;
+  --label-tracking: 0.08em;
+  --hero-leading: 1.05;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 140ms;
+  --dur-ui: 280ms;
+  --dur-scene: 500ms;
+  --dur-reduced: 120ms;
+  --dur-hero: 1200ms;
+  --stagger-copy: 80ms;
+  --stagger-ui: 90ms;
+  --hold-step: 1200ms;
+  --press-scale: 0.97;
+}
+
+:root {
+  --dur-micro-min: 120ms;
+  --dur-micro-max: 180ms;
+  --dur-ui-min: 240ms;
+  --dur-ui-max: 320ms;
+  --dur-hero-min: 900ms;
+  --dur-route: 160ms;
+  --dur-balance: 600ms;
+  --dur-chart: 700ms;
+  --dur-count: 800ms;
+  --stagger-row: 40ms;
+  --stagger-ui-min: 60ms;
+  --stagger-ui-max: 120ms;
+  --hold-step-min: 1000ms;
+  --hold-step-max: 1500ms;
+}
