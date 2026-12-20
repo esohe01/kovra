@@ -1,0 +1,10 @@
+.mk-journey { background: var(--ink-950); }
+.mk-journey-grid { display: grid; align-items: center; gap: var(--space-8); }
+.mk-journey-grid .mk-section-heading { margin-bottom: 0; }
+.mk-settled { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); padding: var(--space-6); background: var(--ink-800); border: 1px solid var(--line); border-radius: var(--radius-large); }
+.mk-gauge { flex: 0 0 100px; width: 100px; height: 100px; fill: none; stroke: var(--text-hi); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.mk-gauge-track { stroke: var(--line); stroke-width: 8; }
+.mk-gauge-progress { stroke: var(--blue-500); stroke-width: 8; stroke-dasharray: 245 302; transform: rotate(-90deg); transform-origin: center; }
+.mk-settled strong { display: block; margin-top: var(--space-2); }
+.mk-settled p { font-size: var(--text-label); margin-top: var(--space-2); }
+@media (min-width: 768px) { .mk-journey-grid { grid-template-columns: 1fr 1fr; } }
