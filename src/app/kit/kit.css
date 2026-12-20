@@ -1,0 +1,71 @@
+.kit {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-8) var(--gutter-mobile) var(--space-16);
+}
+.kit-header {
+  margin-bottom: var(--space-12);
+}
+.kit h1,
+.kit h2,
+.kit h3 {
+  font-family: var(--font-display);
+  letter-spacing: var(--display-tracking);
+}
+.kit h1 {
+  font-size: clamp(var(--h1-min), 6vw, var(--h1-max));
+  line-height: var(--hero-leading);
+}
+.kit h2 {
+  font-size: clamp(var(--h2-min), 4vw, var(--h2-max));
+  margin-bottom: var(--space-4);
+}
+.kit h3 {
+  font-size: var(--h3-min);
+  margin-bottom: var(--space-3);
+}
+.kit section {
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--border);
+}
+.kit p {
+  margin: var(--space-2) 0 var(--space-4);
+}
+.kit-figure {
+  font-family: var(--font-display);
+  font-size: clamp(var(--balance-min), 4vw, var(--balance-max));
+}
+.kit-group {
+  margin-top: var(--space-6);
+}
+.kit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+.kit-example {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.kit-label {
+  color: var(--ink-mid);
+  font-size: var(--text-label);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+.kit-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.kit section > .ui-button,
+.kit section > .ui-toast {
+  margin-top: var(--space-4);
+}
+@media (min-width: 768px) {
+  .kit {
+    padding-inline: var(--gutter-tablet);
+  }
+}
