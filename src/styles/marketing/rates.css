@@ -1,0 +1,8 @@
+.mk-rates { background: var(--surface); }
+.mk-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-large); }
+.mk-table-wrap table { width: 100%; border-collapse: collapse; text-align: left; }
+.mk-table-wrap th, .mk-table-wrap td { padding: var(--space-4); vertical-align: top; }
+.mk-table-wrap thead { background: var(--surface-2); }
+.mk-table-wrap tbody tr + tr { border-top: 1px solid var(--border); }
+.mk-table-wrap tbody th { font-weight: 500; }
+.mk-table-wrap td { color: var(--ink-mid); }

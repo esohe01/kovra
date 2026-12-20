@@ -9,6 +9,7 @@ import { TransferDemo } from "@/components/marketing/transfer-demo";
 import { Products } from "@/components/marketing/products";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { Trust } from "@/components/marketing/trust";
+import { Rates } from "@/components/marketing/rates";
 import "@/styles/marketing/site-nav.css";
 import "@/styles/marketing/hero.css";
 import "@/styles/marketing/balance.css";
@@ -20,6 +21,7 @@ import "@/styles/marketing/transfer-demo.css";
 import "@/styles/marketing/products.css";
 import "@/styles/marketing/how-it-works.css";
 import "@/styles/marketing/trust.css";
+import "@/styles/marketing/rates.css";
 
 export default function HomePage() {
   return (
@@ -36,6 +38,7 @@ export default function HomePage() {
       <Products />
       <HowItWorks />
       <Trust />
+      <Rates />
       </main>
 
     </div>
