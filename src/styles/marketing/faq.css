@@ -1,0 +1,8 @@
+.mk-faq-grid { display: grid; gap: var(--space-8); }
+.mk-faq-interactive, .mk-faq-static { display: grid; gap: var(--space-3); min-width: 0; }
+.mk-faq-static { display: none; }
+.mk-faq-static > div { padding: var(--space-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-small); }
+.marketing .ui-accordion { background: var(--surface); }
+.marketing .ui-accordion-trigger { transition: none; }
+.marketing .ui-accordion-trigger:active { transform: none; }
+@media (min-width: 768px) { .mk-faq-grid { grid-template-columns: 1fr 1.5fr; } }
