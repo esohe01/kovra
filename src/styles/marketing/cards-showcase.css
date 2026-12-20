@@ -1,0 +1,7 @@
+.mk-cards-showcase { background: var(--ink-950); }
+.mk-cards-grid { display: grid; gap: var(--space-8); align-items: center; }
+.mk-feature-list { list-style: none; padding: 0; margin: 0; }
+.mk-feature-list li { border-top: 1px solid var(--line); padding: var(--space-4) 0; }
+.mk-feature-list p { margin-top: var(--space-1); }
+.mk-cards-halo { display: grid; place-items: center; padding: var(--space-8) var(--space-4); min-width: 0; background: radial-gradient(ellipse, var(--glow), transparent 70%); }
+@media (min-width: 768px) { .mk-cards-grid { grid-template-columns: 1fr 1fr; } }
