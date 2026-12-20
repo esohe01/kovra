@@ -1,0 +1,6 @@
+.mk-how { background: var(--surface); }
+.mk-steps { list-style: none; display: grid; gap: var(--space-6); padding: 0; margin: 0; }
+.mk-steps li { border-top: 1px solid var(--border); padding-top: var(--space-4); }
+.mk-step-number { display: block; color: var(--accent); font-family: var(--font-display); font-weight: 600; margin-bottom: var(--space-3); }
+.mk-steps p { margin-top: var(--space-2); max-width: 45ch; }
+@media (min-width: 768px) { .mk-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
