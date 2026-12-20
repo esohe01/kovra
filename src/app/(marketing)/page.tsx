@@ -12,6 +12,7 @@ import { Trust } from "@/components/marketing/trust";
 import { Rates } from "@/components/marketing/rates";
 import { Faq } from "@/components/marketing/faq";
 import { Closing } from "@/components/marketing/closing";
+import { SiteFooter } from "@/components/marketing/site-footer";
 import "@/styles/marketing/site-nav.css";
 import "@/styles/marketing/hero.css";
 import "@/styles/marketing/balance.css";
@@ -26,6 +27,7 @@ import "@/styles/marketing/trust.css";
 import "@/styles/marketing/rates.css";
 import "@/styles/marketing/faq.css";
 import "@/styles/marketing/closing.css";
+import "@/styles/marketing/site-footer.css";
 
 export default function HomePage() {
   return (
@@ -46,7 +48,7 @@ export default function HomePage() {
       <Faq />
       <Closing />
       </main>
-
+      <SiteFooter />
     </div>
   );
 }
