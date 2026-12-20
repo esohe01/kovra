@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+next-env.d.ts
+
+# Supplied project instructions are kept in their original formatting.
+AGENTS.md
+BRIEF.md
+STYLE.md
+MOTION.md
+PHASES.md
