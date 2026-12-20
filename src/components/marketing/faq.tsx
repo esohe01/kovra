@@ -21,12 +21,6 @@ export function Faq() {
         <div className="mk-faq-interactive">
           {questions.map(item => <Accordion key={item.question} title={item.question}>{item.answer}</Accordion>)}
         </div>
-        <noscript>
-          <style>{".mk-faq-interactive{display:none}.mk-faq-static{display:grid}"}</style>
-          <div className="mk-faq-static">
-            {questions.map(item => <div key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></div>)}
-          </div>
-        </noscript>
       </div>
     </section>
   );

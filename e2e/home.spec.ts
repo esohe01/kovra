@@ -16,9 +16,10 @@ for (const width of [360, 768, 1280]) {
   });
 }
 
-test("FAQ answers remain visible without JavaScript", async ({ browser }) => {
+test("FAQ opens without JavaScript", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto("/");
-  await expect(page.locator(".mk-faq-static p").first()).toBeVisible();
+  await page.locator("#faq summary").first().click();
+  await expect(page.getByText("Account opening will be available when the sign-up flow is ready.")).toBeVisible();
   await page.close();
 });

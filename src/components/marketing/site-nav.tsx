@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { brand } from "@/config/brand";
 import { MobileMenu } from "./mobile-menu";
 
@@ -24,13 +23,13 @@ export function SiteNav() {
   return (
     <header className="mk-nav" id="top">
       <nav className="mk-wrap mk-nav-inner" aria-label="Main navigation">
-        <Link href="#top" className="mk-brand-link" aria-label={brand.name + " home"}><BrandMark /></Link>
+        <a href="#top" className="mk-brand-link" aria-label={brand.name + " home"}><BrandMark /></a>
         <div className="mk-desktop-nav">
-          {links.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+          {links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
         </div>
         <div className="mk-nav-actions">
           <button className="mk-login" disabled>Log in</button>
-          <Link className="mk-button mk-button-primary" href="#get-started">Open an account</Link>
+          <a className="mk-button mk-button-primary" href="#get-started">Open an account</a>
         </div>
         <MobileMenu links={links} />
       </nav>

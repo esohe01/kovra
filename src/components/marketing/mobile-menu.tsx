@@ -1,7 +1,6 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import Link from "next/link";
 
 export function MobileMenu({ links }: { links: { label: string; href: string }[] }) {
   return (
@@ -19,9 +18,9 @@ export function MobileMenu({ links }: { links: { label: string; href: string }[]
       <div className="mk-menu-sheet" onClick={event => {
         if ((event.target as HTMLElement).closest("a")) event.currentTarget.closest("details")?.removeAttribute("open");
       }}>
-        {links.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+        {links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
         <button className="mk-login" disabled>Log in</button>
-        <Link className="mk-button mk-button-primary" href="#get-started">Open an account</Link>
+        <a className="mk-button mk-button-primary" href="#get-started">Open an account</a>
       </div>
     </details>
   );

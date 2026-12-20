@@ -258,3 +258,8 @@
 .ui-otp-row {
   gap: var(--space-1);
 }
+
+.ui-accordion-trigger { list-style: none; }
+.ui-accordion-trigger::-webkit-details-marker { display: none; }
+.ui-accordion-minus, details[open] > summary .ui-accordion-plus { display: none; }
+details[open] > summary .ui-accordion-minus { display: inline; }
