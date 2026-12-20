@@ -11,6 +11,7 @@ import { HowItWorks } from "@/components/marketing/how-it-works";
 import { Trust } from "@/components/marketing/trust";
 import { Rates } from "@/components/marketing/rates";
 import { Faq } from "@/components/marketing/faq";
+import { Closing } from "@/components/marketing/closing";
 import "@/styles/marketing/site-nav.css";
 import "@/styles/marketing/hero.css";
 import "@/styles/marketing/balance.css";
@@ -24,6 +25,7 @@ import "@/styles/marketing/how-it-works.css";
 import "@/styles/marketing/trust.css";
 import "@/styles/marketing/rates.css";
 import "@/styles/marketing/faq.css";
+import "@/styles/marketing/closing.css";
 
 export default function HomePage() {
   return (
@@ -42,6 +44,7 @@ export default function HomePage() {
       <Trust />
       <Rates />
       <Faq />
+      <Closing />
       </main>
 
     </div>
