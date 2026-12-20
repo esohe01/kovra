@@ -13,3 +13,5 @@
   .mk-tour-stage { padding: var(--space-12); }
   .mk-tour-grid { grid-template-columns: minmax(140px, 1fr) 3fr; }
 }
+
+.mk-light .mk-dark p { color: var(--text-mid); }
