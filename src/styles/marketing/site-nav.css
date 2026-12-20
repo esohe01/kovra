@@ -1,0 +1,85 @@
+/* Shared landing page styles */
+.marketing {
+  --mk-gutter: var(--gutter-mobile);
+  color: var(--ink);
+  background: var(--bg);
+  overflow: clip;
+}
+.marketing * { box-sizing: border-box; }
+.marketing h1, .marketing h2, .marketing h3 {
+  font-family: var(--font-display);
+  letter-spacing: var(--display-tracking);
+  font-weight: 600;
+}
+.marketing h2 { font-size: clamp(var(--h2-min), 4vw, var(--h2-max)); line-height: 1.15; }
+.marketing h3 { font-size: clamp(var(--h3-min), 2.5vw, var(--h3-max)); line-height: 1.25; }
+.marketing p { line-height: 1.6; }
+.marketing :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.mk-wrap {
+  width: calc(100% - 2 * var(--mk-gutter));
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+.mk-section { padding-block: var(--space-16); }
+.mk-section-heading { margin-bottom: var(--space-8); max-width: 65ch; }
+.mk-section-heading p { margin-top: var(--space-3); }
+.mk-dark { background: var(--ink-900); color: var(--text-hi); }
+.mk-dark p { color: var(--text-mid); }
+.mk-light { background: var(--bg); color: var(--ink); }
+.mk-light p { color: var(--ink-mid); }
+.mk-eyebrow {
+  display: block;
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+.mk-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+}
+.mk-button-primary { background: var(--accent); color: var(--surface); }
+.mk-button-primary:hover { background: color-mix(in srgb, var(--accent) 85%, var(--ink)); }
+.mk-button-secondary { border-color: var(--border); color: var(--ink); background: var(--surface); }
+.mk-button-secondary:hover { background: var(--surface-2); }
+.mk-dark .mk-button-secondary { border-color: var(--line); background: var(--ink-800); color: var(--text-hi); }
+.mk-dark .mk-button-secondary:hover { border-color: var(--text-mid); }
+.mk-nav { background: var(--ink-950); color: var(--text-hi); position: relative; z-index: 2; border-bottom: 1px solid var(--line); }
+.mk-nav-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.mk-brand-link { text-decoration: none; color: inherit; flex-shrink: 0; }
+.mk-brand { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-size: var(--h3-min); font-weight: 700; }
+.mk-brand svg { width: 32px; height: 32px; color: var(--blue-500); }
+.mk-desktop-nav, .mk-nav-actions { display: none; }
+.mk-mobile-menu { position: relative; }
+.mk-mobile-menu summary { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-pill); cursor: pointer; list-style: none; }
+.mk-mobile-menu summary::-webkit-details-marker { display: none; }
+.mk-mobile-menu summary:hover { background: var(--ink-800); }
+.mk-mobile-menu[open] .mk-menu-open { display: none; }
+.mk-menu-close { display: none; }
+.mk-mobile-menu[open] .mk-menu-close { display: block; }
+.mk-menu-sheet { position: absolute; top: calc(100% + var(--space-3)); right: 0; width: min(300px, calc(100vw - 2 * var(--mk-gutter))); display: grid; gap: var(--space-2); padding: var(--space-4); background: var(--ink-800); border: 1px solid var(--line); border-radius: var(--radius-large); box-shadow: 0 16px 40px color-mix(in srgb, var(--ink-950) 45%, transparent); }
+.mk-menu-sheet a, .mk-desktop-nav a { color: var(--text-hi); text-decoration: none; }
+.mk-menu-sheet a:not(.mk-button) { padding: var(--space-3); border-radius: var(--radius-small); }
+.mk-menu-sheet a:not(.mk-button):hover, .mk-desktop-nav a:hover { background: var(--ink-800); color: var(--text-hi); }
+.mk-login { color: var(--text-mid); background: transparent; border: 0; min-height: 44px; padding: var(--space-2) var(--space-3); opacity: .75; }
+@media (min-width: 768px) {
+  .marketing { --mk-gutter: var(--gutter-tablet); }
+  .mk-section { padding-block: var(--space-24); }
+}
+@media (min-width: 1024px) {
+  .mk-desktop-nav, .mk-nav-actions { display: flex; align-items: center; gap: var(--space-4); }
+  .mk-desktop-nav a { padding: var(--space-3); border-radius: var(--radius-small); }
+  .mk-mobile-menu { display: none; }
+}

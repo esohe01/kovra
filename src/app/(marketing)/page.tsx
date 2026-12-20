@@ -1,10 +1,14 @@
-import { brand } from "@/config/brand";
+import { SiteNav } from "@/components/marketing/site-nav";
+import "@/styles/marketing/site-nav.css";
 
 export default function HomePage() {
   return (
-    <main>
-      <h1>{brand.name}</h1>
-      <p>Placeholder home page.</p>
-    </main>
+    <div className="marketing">
+      <SiteNav />
+      <main>
+
+      </main>
+
+    </div>
   );
 }
