@@ -1,6 +1,11 @@
+import { CurtainWipe } from "./curtain-wipe";
+import { SurfaceCrossfade } from "./section-motion";
+
 export function Closing() {
   return (
     <section className="mk-closing mk-dark mk-section" id="get-started">
+      <SurfaceCrossfade from="light" />
+      <CurtainWipe />
       <div className="mk-wrap mk-closing-inner">
         <svg className="mk-horizon" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
           <path d="M-50 170 Q500 -90 1050 170" />
