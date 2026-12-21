@@ -22,7 +22,7 @@
   border: 1px solid color-mix(in srgb, var(--text-hi) 25%, transparent);
   background: linear-gradient(135deg, var(--blue-500), var(--violet-500) 72%, var(--ink-800));
   color: var(--text-hi);
-  box-shadow: 0 24px 60px var(--glow), inset 0 1px color-mix(in srgb, var(--surface) 30%, transparent);
+  box-shadow: 0 12px 28px var(--glow), inset 0 1px color-mix(in srgb, var(--surface) 30%, transparent);
   transform: rotate(-8deg);
 }
 .mk-card-lines { position: absolute; inset: 0; width: 100%; height: 100%; stroke: color-mix(in srgb, var(--text-hi) 22%, transparent); stroke-width: 1; }

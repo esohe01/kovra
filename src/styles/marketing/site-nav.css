@@ -69,7 +69,7 @@
 .mk-mobile-menu[open] .mk-menu-open { display: none; }
 .mk-menu-close { display: none; }
 .mk-mobile-menu[open] .mk-menu-close { display: block; }
-.mk-menu-sheet { position: absolute; top: calc(100% + var(--space-3)); right: 0; width: min(300px, calc(100vw - 2 * var(--mk-gutter))); display: grid; gap: var(--space-2); padding: var(--space-4); background: var(--ink-800); border: 1px solid var(--line); border-radius: var(--radius-large); box-shadow: 0 16px 40px color-mix(in srgb, var(--ink-950) 45%, transparent); }
+.mk-menu-sheet { position: absolute; top: calc(100% + var(--space-3)); right: 0; width: min(300px, calc(100vw - 2 * var(--mk-gutter))); display: grid; gap: var(--space-2); padding: var(--space-4); background: var(--ink-800); border: 1px solid var(--line); border-radius: var(--radius-large); box-shadow: 0 12px 24px color-mix(in srgb, var(--ink-950) 45%, transparent); }
 .mk-menu-sheet a, .mk-desktop-nav a { color: var(--text-hi); text-decoration: none; }
 .mk-menu-sheet a:not(.mk-button) { padding: var(--space-3); border-radius: var(--radius-small); }
 .mk-menu-sheet a:not(.mk-button):hover, .mk-desktop-nav a:hover { background: var(--ink-800); color: var(--text-hi); }
