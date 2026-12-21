@@ -20,9 +20,14 @@ export function Splash() {
       // The splash can still play when session storage is unavailable.
     }
 
-    setVisible(true);
+    const frame = window.requestAnimationFrame(() => {
+      setVisible(true);
+    });
     const timer = window.setTimeout(() => setVisible(false), splashDuration);
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
   }, [reduceMotion]);
 
   const skip = useCallback(() => setVisible(false), []);

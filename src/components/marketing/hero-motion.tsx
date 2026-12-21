@@ -6,6 +6,7 @@ import {
   useInView,
   useMotionValue,
   useReducedMotion,
+  type Variants,
 } from "framer-motion";
 import {
   useEffect,
@@ -15,14 +16,14 @@ import {
   type ReactNode,
 } from "react";
 
-const copyContainer = {
+const copyContainer: Variants = {
   hidden: {},
   visible: {
     transition: { staggerChildren: 0.08, delayChildren: 0.08 },
   },
 };
 
-const copyLine = {
+const copyLine: Variants = {
   hidden: { y: 24, opacity: 1 },
   visible: {
     y: 0,
@@ -172,19 +173,18 @@ function StatCount({
   const [value, setValue] = useState(target);
   useEffect(() => {
     if (!enabled) return;
-    if (reduceMotion) {
-      setValue(target);
-      return;
-    }
-    setValue(0);
-    const started = performance.now();
+    if (reduceMotion) return;
     let frame = 0;
-    const tick = (now: number) => {
-      const progress = Math.min((now - started) / 800, 1);
-      setValue(Math.round(target * progress));
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
+    frame = requestAnimationFrame(() => {
+      setValue(0);
+      const started = performance.now();
+      const tick = (now: number) => {
+        const progress = Math.min((now - started) / 800, 1);
+        setValue(Math.round(target * progress));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    });
     return () => cancelAnimationFrame(frame);
   }, [enabled, reduceMotion, target]);
   return <>{value}</>;
