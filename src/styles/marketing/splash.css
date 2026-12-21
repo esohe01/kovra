@@ -1,0 +1,53 @@
+.mk-splash {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  background:
+    radial-gradient(ellipse at 50% 50%, var(--glow), transparent 58%),
+    var(--ink-950);
+  color: var(--text-hi);
+  font-family: var(--font-display);
+  font-size: var(--h3-max);
+  font-weight: 700;
+}
+
+.mk-splash svg {
+  width: var(--space-12);
+  height: var(--space-12);
+  color: var(--blue-500);
+}
+
+.mk-splash button {
+  position: absolute;
+  right: var(--gutter-mobile);
+  bottom: var(--space-8);
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: var(--space-2) var(--space-4);
+  background: var(--ink-800);
+  color: var(--text-hi);
+  font: inherit;
+  font-size: var(--text-label);
+  cursor: pointer;
+}
+
+.mk-splash button:hover {
+  background: var(--ink-900);
+}
+
+.mk-splash button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-splash {
+    display: none;
+  }
+}
