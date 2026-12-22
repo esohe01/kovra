@@ -1,7 +1,13 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  m as motion,
+  useInView,
+  useReducedMotion,
+} from "framer-motion";
 import { useRef, useState } from "react";
+import { motionTokens } from "@/config/motion";
 
 export function CurtainWipe() {
   const ref = useRef<HTMLSpanElement>(null);
@@ -18,8 +24,12 @@ export function CurtainWipe() {
             className="mk-curtain"
             aria-hidden="true"
             initial={{ y: "100%" }}
-            animate={{ y: "0%" }}
-            transition={{ duration: 0.55, ease: [0.65, 0, 0.35, 1] }}
+            animate={{ y: ["100%", "0%", "-100%"] }}
+            transition={{
+              duration: 0.55,
+              ease: motionTokens.easeInOut,
+              times: [0, 0.5, 1],
+            }}
             onAnimationComplete={() => setCompleted(true)}
           />
         )}
