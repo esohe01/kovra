@@ -37,6 +37,16 @@
   margin-top: var(--space-2);
   font-size: var(--text-label);
 }
+.mk-transfer-control { position: relative; display: inline-flex; }
+.mk-transfer-cursor {
+  position: absolute;
+  top: 20px;
+  right: 5px;
+  width: 24px;
+  height: 24px;
+  color: var(--text-hi);
+  pointer-events: none;
+}
 @media (min-width: 768px) {
   .mk-transfer {
     padding-bottom: var(--space-24);
