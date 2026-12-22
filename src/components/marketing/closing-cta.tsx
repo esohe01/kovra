@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { m as motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef, useState } from "react";
+import { motionTokens } from "@/config/motion";
 
 export function ClosingGlow() {
   const ref = useRef<HTMLDivElement>(null);
@@ -14,7 +15,9 @@ export function ClosingGlow() {
       aria-hidden="true"
       initial={{ opacity: 0.72 }}
       animate={{ opacity: inView ? 1 : 0.72 }}
-      transition={{ duration: reduceMotion ? 0.12 : 0.5 }}
+      transition={{
+        duration: reduceMotion ? motionTokens.reduced : motionTokens.scene,
+      }}
     />
   );
 }
@@ -28,8 +31,10 @@ export function ClosingCta() {
         type="button"
         className="mk-button mk-button-primary"
         whileHover={reduceMotion ? undefined : { scale: 1.02 }}
-        whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-        transition={{ duration: reduceMotion ? 0.12 : 0.14 }}
+        whileTap={reduceMotion ? undefined : { scale: motionTokens.pressScale }}
+        transition={{
+          duration: reduceMotion ? motionTokens.reduced : motionTokens.micro,
+        }}
         onClick={() => setClicked(true)}
         aria-describedby="closing-action-note"
       >
