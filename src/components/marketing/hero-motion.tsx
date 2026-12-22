@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  motion,
+  m as motion,
   useAnimationControls,
   useInView,
   useMotionValue,
@@ -15,20 +15,25 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
+import { motionTokens } from "@/config/motion";
+import { usePageVisible } from "./use-page-visible";
 
 const copyContainer: Variants = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.08, delayChildren: 0.08 },
+    transition: {
+      staggerChildren: motionTokens.copyStagger,
+      delayChildren: motionTokens.copyStagger,
+    },
   },
 };
 
 const copyLine: Variants = {
-  hidden: { y: 24, opacity: 1 },
+  hidden: { y: 24, opacity: 0.88 },
   visible: {
     y: 0,
     opacity: 1,
-    transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: motionTokens.ui, ease: motionTokens.easeOut },
   },
 };
 
@@ -48,7 +53,7 @@ export function HeroSequence({
 
   useEffect(() => {
     if (reduceMotion) {
-      void controls.start("visible", { duration: 0.12 });
+      void controls.start("visible", { duration: motionTokens.reduced });
       return;
     }
     controls.set("hidden");
@@ -74,19 +79,26 @@ export function HeroCardMotion({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.4 });
   const controls = useAnimationControls();
+  const entrance = useAnimationControls();
   const reduceMotion = useReducedMotion();
   const rotateX = useMotionValue(0);
   const rotateY = useMotionValue(0);
-  const [pageVisible, setPageVisible] = useState(true);
+  const pageVisible = usePageVisible();
 
   useEffect(() => {
-    const updateVisibility = () => {
-      setPageVisible(!document.hidden);
-    };
-    document.addEventListener("visibilitychange", updateVisibility);
-    return () =>
-      document.removeEventListener("visibilitychange", updateVisibility);
-  }, [controls]);
+    if (reduceMotion) {
+      entrance.set({ y: 0 });
+      return;
+    }
+    void entrance.start({
+      y: [16, 0],
+      transition: {
+        duration: motionTokens.scene,
+        delay: 0.2,
+        ease: motionTokens.easeOut,
+      },
+    });
+  }, [entrance, reduceMotion]);
 
   useEffect(() => {
     if (reduceMotion || !inView || !pageVisible) {
@@ -125,13 +137,8 @@ export function HeroCardMotion({ children }: { children: ReactNode }) {
     <motion.div
       ref={ref}
       className="mk-hero-card-motion"
-      initial={{ y: 16, opacity: 1 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{
-        duration: reduceMotion ? 0.12 : 0.5,
-        ease: [0.22, 1, 0.36, 1],
-        delay: reduceMotion ? 0 : 0.2,
-      }}
+      initial={false}
+      animate={entrance}
       style={{ rotateX, rotateY, transformPerspective: 1000 }}
       onPointerMove={tilt}
       onPointerLeave={resetTilt}
@@ -147,19 +154,6 @@ const statTargets = [
   { label: "Transfer timing", value: 2, suffix: "s" },
   { label: "Deposit cover", value: 0, suffix: "" },
 ];
-
-function usePageVisible() {
-  const [visible, setVisible] = useState(true);
-  useEffect(() => {
-    const update = () => {
-      setVisible(!document.hidden);
-    };
-    update();
-    document.addEventListener("visibilitychange", update);
-    return () => document.removeEventListener("visibilitychange", update);
-  }, []);
-  return visible;
-}
 
 function StatCount({
   target,
@@ -179,7 +173,10 @@ function StatCount({
       setValue(0);
       const started = performance.now();
       const tick = (now: number) => {
-        const progress = Math.min((now - started) / 800, 1);
+        const progress = Math.min(
+          (now - started) / (motionTokens.count * 1000),
+          1,
+        );
         setValue(Math.round(target * progress));
         if (progress < 1) frame = requestAnimationFrame(tick);
       };
@@ -194,12 +191,28 @@ export function HeroStats() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
   const reduceMotion = useReducedMotion();
+  const entrance = useAnimationControls();
   const pageVisible = usePageVisible();
   const enabled = inView && pageVisible;
 
+  useEffect(() => {
+    if (reduceMotion) return;
+    void entrance.start({
+      y: [12, 0],
+      opacity: [0.88, 1],
+      transition: {
+        duration: motionTokens.ui,
+        delay: 0.6,
+        ease: motionTokens.easeOut,
+      },
+    });
+  }, [entrance, reduceMotion]);
+
   return (
-    <div
+    <motion.div
       ref={ref}
+      initial={false}
+      animate={entrance}
       className="mk-stats"
       aria-label="Sample details pending legal review"
     >
@@ -216,6 +229,6 @@ export function HeroStats() {
           <span>{stat.label} · TODO-LEGAL pending</span>
         </div>
       ))}
-    </div>
+    </motion.div>
   );
 }

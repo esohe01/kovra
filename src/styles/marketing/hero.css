@@ -44,6 +44,9 @@
   place-items: center;
   width: 100%;
 }
+.mk-hero-card-motion > div {
+  width: min(100%, 390px);
+}
 .mk-stat-value {
   display: block;
   font-family: var(--font-display);

@@ -1,5 +1,6 @@
 import { brand } from "@/config/brand";
 import { MobileMenu } from "./mobile-menu";
+import { NavSurface } from "./nav-surface";
 
 const links = [
   { label: "Accounts", href: "#accounts" },
@@ -21,7 +22,7 @@ export function BrandMark() {
 
 export function SiteNav() {
   return (
-    <header className="mk-nav" id="top">
+    <NavSurface>
       <nav className="mk-wrap mk-nav-inner" aria-label="Main navigation">
         <a href="#top" className="mk-brand-link" aria-label={brand.name + " home"}><BrandMark /></a>
         <div className="mk-desktop-nav">
@@ -33,6 +34,6 @@ export function SiteNav() {
         </div>
         <MobileMenu links={links} />
       </nav>
-    </header>
+    </NavSurface>
   );
 }
