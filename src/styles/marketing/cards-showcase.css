@@ -39,6 +39,9 @@
   display: grid;
   place-items: center;
 }
+.mk-card-parallax > div {
+  width: min(100%, 390px);
+}
 @media (min-width: 768px) {
   .mk-cards-grid {
     grid-template-columns: 1fr 1fr;

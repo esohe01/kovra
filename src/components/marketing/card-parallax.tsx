@@ -1,13 +1,36 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion } from "framer-motion";
-import { useRef, type PointerEvent, type ReactNode } from "react";
+import {
+  m as motion,
+  useAnimationControls,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+} from "framer-motion";
+import { useEffect, useRef, type PointerEvent, type ReactNode } from "react";
+import { usePageVisible } from "./use-page-visible";
 
 export function CardParallax({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const rotateX = useMotionValue(0);
   const rotateY = useMotionValue(0);
   const reduceMotion = useReducedMotion();
+  const inView = useInView(ref, { amount: 0.4 });
+  const pageVisible = usePageVisible();
+  const float = useAnimationControls();
+
+  useEffect(() => {
+    if (reduceMotion || !inView || !pageVisible) {
+      float.stop();
+      float.set({ y: 0 });
+      return;
+    }
+    void float.start({
+      y: [0, -8, 0],
+      transition: { duration: 6, ease: "easeInOut", repeat: Infinity },
+    });
+    return () => float.stop();
+  }, [float, inView, pageVisible, reduceMotion]);
 
   function move(event: PointerEvent<HTMLDivElement>) {
     if (
@@ -35,7 +58,7 @@ export function CardParallax({ children }: { children: ReactNode }) {
       onPointerMove={move}
       onPointerLeave={reset}
     >
-      {children}
+      <motion.div animate={float}>{children}</motion.div>
     </motion.div>
   );
 }
