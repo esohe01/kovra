@@ -1,5 +1,6 @@
 import { formatNaira } from "@/lib/money";
 import { PaymentCard } from "./payment-card";
+import { PreviewBalance, PreviewBars } from "./preview-motion";
 import { FadeIn, SurfaceCrossfade } from "./section-motion";
 
 const bars = [46, 68, 38, 82, 57, 93, 64];
@@ -23,7 +24,7 @@ export function DashboardPreview() {
           <FadeIn>
             <div className="mk-preview-balance">
               <span className="mk-eyebrow">Available balance</span>
-              <strong className="money">{formatNaira(245032000)}</strong>
+              <PreviewBalance kobo={245032000} />
             </div>
           </FadeIn>
           <FadeIn delay={0.06}>
@@ -38,15 +39,7 @@ export function DashboardPreview() {
           <FadeIn delay={0.12}>
             <div className="mk-preview-panel">
               <h3>Cash flow</h3>
-              <div
-                className="mk-bars"
-                role="img"
-                aria-label="Sample cash flow varies across seven periods"
-              >
-                {bars.map((height, index) => (
-                  <span key={index} style={{ height: height + "%" }} />
-                ))}
-              </div>
+              <PreviewBars bars={bars} />
               <p>Sample activity across seven periods</p>
             </div>
           </FadeIn>
