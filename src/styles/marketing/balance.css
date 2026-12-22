@@ -22,6 +22,12 @@
   height: clamp(var(--space-12), 18vh, 180px);
   pointer-events: none;
 }
+@media (prefers-reduced-motion: reduce) {
+  .marketing [data-motion-enter] {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
 .mk-balance-card {
   min-width: 0;
   padding: var(--space-6);

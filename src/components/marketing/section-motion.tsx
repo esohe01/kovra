@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useRef, type ReactNode } from "react";
+import { m as motion, useInView, useReducedMotion } from "framer-motion";
+import { useRef, useState, type ReactNode } from "react";
+import { motionTokens } from "@/config/motion";
 
 export function FadeIn({
   children,
@@ -16,13 +17,14 @@ export function FadeIn({
   return (
     <motion.div
       className={className}
-      initial={{ y: reduceMotion ? 0 : 16, opacity: 1 }}
+      data-motion-enter="true"
+      initial={{ y: reduceMotion ? 0 : 16, opacity: reduceMotion ? 1 : 0.88 }}
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true, amount: 0.18 }}
       transition={{
-        duration: reduceMotion ? 0.12 : 0.28,
+        duration: reduceMotion ? motionTokens.reduced : motionTokens.ui,
         delay: reduceMotion ? 0 : delay,
-        ease: [0.22, 1, 0.36, 1],
+        ease: motionTokens.easeOut,
       }}
     >
       {children}
@@ -34,22 +36,28 @@ export function SurfaceCrossfade({ from }: { from: "dark" | "light" }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.1 });
   const reduceMotion = useReducedMotion();
+  const [finished, setFinished] = useState(false);
   const previousSurface = from === "dark" ? "var(--ink-950)" : "var(--surface)";
   const nextSurface = from === "dark" ? "var(--bg)" : "var(--ink-950)";
 
   return (
     <>
-      <motion.div
-        ref={ref}
-        className="mk-surface-crossfade"
-        aria-hidden="true"
-        initial={{ opacity: 1 }}
-        animate={inView ? { opacity: 0 } : { opacity: 1 }}
-        transition={{ duration: reduceMotion ? 0.12 : 0.4 }}
-        style={{
-          background: `linear-gradient(180deg, ${previousSurface}, ${nextSurface})`,
-        }}
-      />
+      {!finished && (
+        <motion.div
+          ref={ref}
+          className="mk-surface-crossfade"
+          aria-hidden="true"
+          initial={{ opacity: 1 }}
+          animate={inView ? { opacity: 0 } : { opacity: 1 }}
+          transition={{ duration: reduceMotion ? motionTokens.reduced : 0.4 }}
+          onAnimationComplete={() => {
+            if (inView) setFinished(true);
+          }}
+          style={{
+            background: `linear-gradient(180deg, ${previousSurface}, ${nextSurface})`,
+          }}
+        />
+      )}
       <noscript>
         <style>{".mk-surface-crossfade{display:none}"}</style>
       </noscript>
