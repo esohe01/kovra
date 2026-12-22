@@ -27,6 +27,7 @@ export const metadata: Metadata = {
 
 import { SiteNav } from "@/components/marketing/site-nav";
 import { Splash } from "@/components/marketing/splash";
+import { MotionFeatures } from "@/components/marketing/motion-features";
 import { Hero } from "@/components/marketing/hero";
 import { BalanceSection } from "@/components/marketing/balance";
 import { ProductTour } from "@/components/marketing/product-tour";
@@ -60,6 +61,7 @@ import "@/styles/marketing/site-footer.css";
 
 export default function HomePage() {
   return (
+    <MotionFeatures>
     <div className="marketing">
       <Splash />
       <SiteNav />
@@ -80,5 +82,6 @@ export default function HomePage() {
       </main>
       <SiteFooter />
     </div>
+    </MotionFeatures>
   );
 }

@@ -1,8 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import { brand } from "@/config/brand";
+import { motionTokens } from "@/config/motion";
 
 const splashDuration = 760;
 
@@ -14,16 +15,21 @@ export function Splash() {
     if (reduceMotion) return;
 
     try {
-      if (window.sessionStorage.getItem("kovra-splash-seen")) return;
-      window.sessionStorage.setItem("kovra-splash-seen", "true");
+      if (window.sessionStorage.getItem("landing-intro-seen")) return;
     } catch {
       // The splash can still play when session storage is unavailable.
     }
 
+    let timer = 0;
     const frame = window.requestAnimationFrame(() => {
+      try {
+        window.sessionStorage.setItem("landing-intro-seen", "true");
+      } catch {
+        // Storage may be unavailable in private browsing.
+      }
       setVisible(true);
+      timer = window.setTimeout(() => setVisible(false), splashDuration);
     });
-    const timer = window.setTimeout(() => setVisible(false), splashDuration);
     return () => {
       window.cancelAnimationFrame(frame);
       window.clearTimeout(timer);
@@ -42,7 +48,7 @@ export function Splash() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.12 }}
+          transition={{ duration: motionTokens.reduced }}
           onClick={skip}
         >
           <motion.svg
@@ -51,7 +57,10 @@ export function Splash() {
             aria-label={brand.name}
             initial={{ opacity: 0.7, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: motionTokens.ui,
+              ease: motionTokens.easeOut,
+            }}
           >
             <motion.path
               d="M5 25V7h5v8l10-8h7l-12 10 12 8h-8l-9-6v6H5Z"
