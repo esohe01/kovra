@@ -18,7 +18,9 @@ export function FadeIn({
     <motion.div
       className={className}
       data-motion-enter="true"
-      initial={{ y: reduceMotion ? 0 : 16, opacity: reduceMotion ? 1 : 0.88 }}
+      // Keep the first render identical on the server and client. The reduced
+      // motion preference only changes the transition after hydration.
+      initial={{ y: 16, opacity: 0.88 }}
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true, amount: 0.18 }}
       transition={{
