@@ -5,17 +5,29 @@ import { siteUrl } from "@/config/site";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: brand.name + " | " + brand.tagline,
-  description: "Explore the " + brand.name + " banking concept, including accounts, payments, cards and savings.",
+  description:
+    "Explore the " +
+    brand.name +
+    " banking concept, including accounts, payments, cards and savings.",
   openGraph: {
     title: brand.name + " | " + brand.tagline,
     description: "Explore the " + brand.name + " banking concept.",
     url: "/",
     type: "website",
-    images: [{ url: "/og-placeholder.png", width: 1200, height: 630, alt: brand.name + " landing page preview" }],
+    images: [
+      {
+        url: "/og-placeholder.png",
+        width: 1200,
+        height: 630,
+        alt: brand.name + " landing page preview",
+      },
+    ],
   },
 };
 
 import { SiteNav } from "@/components/marketing/site-nav";
+import { Splash } from "@/components/marketing/splash";
+import { MotionFeatures } from "@/components/marketing/motion-features";
 import { Hero } from "@/components/marketing/hero";
 import { BalanceSection } from "@/components/marketing/balance";
 import { ProductTour } from "@/components/marketing/product-tour";
@@ -31,6 +43,7 @@ import { Faq } from "@/components/marketing/faq";
 import { Closing } from "@/components/marketing/closing";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import "@/styles/marketing/site-nav.css";
+import "@/styles/marketing/splash.css";
 import "@/styles/marketing/hero.css";
 import "@/styles/marketing/balance.css";
 import "@/styles/marketing/product-tour.css";
@@ -48,24 +61,27 @@ import "@/styles/marketing/site-footer.css";
 
 export default function HomePage() {
   return (
+    <MotionFeatures>
     <div className="marketing">
+      <Splash />
       <SiteNav />
       <main>
-      <Hero />
-      <BalanceSection />
-      <ProductTour />
-      <Journey />
-      <DashboardPreview />
-      <CardsShowcase />
-      <TransferDemo />
-      <Products />
-      <HowItWorks />
-      <Trust />
-      <Rates />
-      <Faq />
-      <Closing />
+        <Hero />
+        <BalanceSection />
+        <ProductTour />
+        <Journey />
+        <DashboardPreview />
+        <CardsShowcase />
+        <TransferDemo />
+        <Products />
+        <HowItWorks />
+        <Trust />
+        <Rates />
+        <Faq />
+        <Closing />
       </main>
       <SiteFooter />
     </div>
+    </MotionFeatures>
   );
 }

@@ -1,7 +1,63 @@
-.mk-balance-grid { display: grid; align-items: center; gap: var(--space-8); }
-.mk-balance-grid .mk-section-heading { margin-bottom: 0; }
-.mk-balance-card { min-width: 0; padding: var(--space-6); border: 1px solid var(--border); border-radius: var(--radius-large); background: var(--surface); box-shadow: 0 12px 32px color-mix(in srgb, var(--ink) 8%, transparent); }
-.mk-balance-card strong { display: block; font-family: var(--font-display); font-size: clamp(var(--balance-min), 4vw, var(--balance-max)); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
-.mk-balance-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
-.mk-balance-actions span { border-radius: var(--radius-pill); background: var(--surface-2); padding: var(--space-2) var(--space-4); font-weight: 500; }
-@media (min-width: 768px) { .mk-balance-grid { grid-template-columns: 1fr 1fr; } }
+.mk-balance-grid {
+  display: grid;
+  align-items: center;
+  gap: var(--space-8);
+}
+.mk-balance-grid .mk-section-heading {
+  margin-bottom: 0;
+}
+.mk-balance {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.mk-balance > .mk-wrap {
+  position: relative;
+  z-index: 1;
+}
+.mk-surface-crossfade {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: clamp(var(--space-12), 18vh, 180px);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marketing [data-motion-enter] {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+.mk-balance-card {
+  min-width: 0;
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.mk-balance-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(var(--balance-min), 4vw, var(--balance-max));
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.mk-balance-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+.mk-balance-actions span {
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  padding: var(--space-2) var(--space-4);
+  font-weight: 500;
+}
+@media (min-width: 768px) {
+  .mk-balance-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
