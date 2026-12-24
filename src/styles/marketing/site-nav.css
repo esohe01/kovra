@@ -74,7 +74,7 @@
 .mk-menu-sheet a, .mk-desktop-nav a { color: var(--text-hi); text-decoration: none; }
 .mk-menu-sheet a:not(.mk-button) { padding: var(--space-3); border-radius: var(--radius-small); }
 .mk-menu-sheet a:not(.mk-button):hover, .mk-desktop-nav a:hover { background: var(--ink-800); color: var(--text-hi); }
-.mk-login { color: var(--text-mid); background: transparent; border: 0; min-height: 44px; padding: var(--space-2) var(--space-3); opacity: .75; }
+.mk-login { display: inline-flex; align-items: center; color: var(--text-mid); background: transparent; border: 0; min-height: 44px; padding: var(--space-2) var(--space-3); opacity: .75; text-decoration: none; cursor: pointer; }
 @media (min-width: 768px) {
   .marketing { --mk-gutter: var(--gutter-tablet); }
   .mk-section { padding-block: var(--space-24); }

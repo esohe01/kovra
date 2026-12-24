@@ -1,8 +1,11 @@
 "use client";
 
 import { m as motion, useInView, useReducedMotion } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
+import Link from "next/link";
 import { motionTokens } from "@/config/motion";
+
+const MotionLink = motion.create(Link);
 
 export function ClosingGlow() {
   const ref = useRef<HTMLDivElement>(null);
@@ -23,27 +26,23 @@ export function ClosingGlow() {
 }
 
 export function ClosingCta() {
-  const [clicked, setClicked] = useState(false);
   const reduceMotion = useReducedMotion();
   return (
     <div className="mk-closing-action">
-      <motion.button
-        type="button"
+      <MotionLink
         className="mk-button mk-button-primary"
+        href="/sign-up"
         whileHover={reduceMotion ? undefined : { scale: 1.02 }}
         whileTap={reduceMotion ? undefined : { scale: motionTokens.pressScale }}
         transition={{
           duration: reduceMotion ? motionTokens.reduced : motionTokens.micro,
         }}
-        onClick={() => setClicked(true)}
         aria-describedby="closing-action-note"
       >
         Open an account
-      </motion.button>
+      </MotionLink>
       <p id="closing-action-note" aria-live="polite">
-        {clicked
-          ? "Account opening will be available in a later phase."
-          : "Account opening is not available in this demo."}
+        Start the mock account flow. No real account is created.
       </p>
     </div>
   );

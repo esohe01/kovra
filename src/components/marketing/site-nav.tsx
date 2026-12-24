@@ -1,4 +1,5 @@
 import { brand } from "@/config/brand";
+import Link from "next/link";
 import { MobileMenu } from "./mobile-menu";
 import { NavSurface } from "./nav-surface";
 
@@ -29,8 +30,8 @@ export function SiteNav() {
           {links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
         </div>
         <div className="mk-nav-actions">
-          <button className="mk-login" disabled>Log in</button>
-          <a className="mk-button mk-button-primary" href="#get-started">Open an account</a>
+          <Link className="mk-login" href="/sign-in">Log in</Link>
+          <Link className="mk-button mk-button-primary" href="/sign-up">Open an account</Link>
         </div>
         <MobileMenu links={links} />
       </nav>
