@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type InputHTMLAttributes } from "react";
+import { forwardRef, useId, type InputHTMLAttributes } from "react";
 
 type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> & {
   label: string;
@@ -8,14 +8,10 @@ type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> & {
   loading?: boolean;
 };
 
-export function Input({
-  label,
-  error,
-  loading = false,
-  disabled,
-  id,
-  ...props
-}: InputProps) {
+export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
+  { label, error, loading = false, disabled, id, ...props },
+  ref,
+) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
   return (
@@ -23,6 +19,7 @@ export function Input({
       <label htmlFor={inputId}>{label}</label>
       <input
         {...props}
+        ref={ref}
         id={inputId}
         className="ui-input ui-control"
         disabled={disabled || loading}
@@ -37,4 +34,4 @@ export function Input({
       )}
     </div>
   );
-}
+});

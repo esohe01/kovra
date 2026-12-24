@@ -13,6 +13,7 @@ type OtpInputProps = {
   loading?: boolean;
   error?: string;
   onComplete?: (code: string) => void;
+  onValueChange?: (code: string) => void;
 };
 
 export function OtpInput({
@@ -21,6 +22,7 @@ export function OtpInput({
   loading,
   error,
   onComplete,
+  onValueChange,
 }: OtpInputProps) {
   const [digits, setDigits] = useState<string[]>(Array(6).fill(""));
   const refs = useRef<(HTMLInputElement | null)[]>([]);
@@ -31,6 +33,7 @@ export function OtpInput({
     const next = [...digits];
     for (let i = 0; i < incoming.length; i++) next[start + i] = incoming[i];
     setDigits(next);
+    onValueChange?.(next.join(""));
     refs.current[Math.min(start + incoming.length, 5)]?.focus();
     if (next.every(Boolean)) onComplete?.(next.join(""));
   }
@@ -47,6 +50,7 @@ export function OtpInput({
       const next = [...digits];
       next[index - 1] = "";
       setDigits(next);
+      onValueChange?.(next.join(""));
       refs.current[index - 1]?.focus();
     }
   }
@@ -82,10 +86,13 @@ export function OtpInput({
             onChange={(event) => {
               const value = event.currentTarget.value;
               if (value) fill(value, value.length >= 6 ? 0 : index);
-              else
-                setDigits((previous) =>
-                  previous.map((item, i) => (i === index ? "" : item)),
-                );
+                else {
+                  const next = digits.map((item, i) =>
+                    i === index ? "" : item,
+                  );
+                  setDigits(next);
+                  onValueChange?.(next.join(""));
+                }
             }}
             onKeyDown={(event) => handleKey(event, index)}
             onPaste={(event) => handlePaste(event, index)}
