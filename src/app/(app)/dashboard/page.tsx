@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MockAuthBanner } from "@/components/auth/auth-page";
+import { DemoNotice, MockAuthBanner } from "@/components/auth/auth-page";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { brand } from "@/config/brand";
 import { getMockSession } from "@/lib/auth-session";
@@ -11,6 +11,7 @@ export default async function DashboardPage() {
   return (
     <main className="auth-page">
       <div className="auth-wrap">
+        <DemoNotice />
         <MockAuthBanner />
         <Link className="auth-brand" href="/" aria-label={brand.name + " home"}>
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="none">

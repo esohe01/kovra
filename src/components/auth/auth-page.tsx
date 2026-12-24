@@ -7,6 +7,15 @@ export function MockAuthBanner() {
   return <p className="auth-mock-banner">Mock authentication · No real SMS is sent</p>;
 }
 
+export function DemoNotice() {
+  return (
+    <p className="auth-demo-notice">
+      Demo only. This is a design preview, not a real bank. Do not enter real
+      personal details.
+    </p>
+  );
+}
+
 export function AuthPage({
   eyebrow,
   title,
@@ -23,6 +32,7 @@ export function AuthPage({
   return (
     <main className="auth-page">
       <div className="auth-wrap">
+        <DemoNotice />
         <MockAuthBanner />
         <Link className="auth-brand" href="/" aria-label={brand.name + " home"}>
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="none">
