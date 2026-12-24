@@ -2,6 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { brand } from "@/config/brand";
 
+export const DEMO_NOTICE_TEXT =
+  "Demo only. This is a design preview, not a real bank. Do not enter real personal details.";
+
 export function MockAuthBanner() {
   if (process.env.NODE_ENV !== "development") return null;
   return <p className="auth-mock-banner">Mock authentication · No real SMS is sent</p>;
@@ -9,10 +12,7 @@ export function MockAuthBanner() {
 
 export function DemoNotice() {
   return (
-    <p className="auth-demo-notice">
-      Demo only. This is a design preview, not a real bank. Do not enter real
-      personal details.
-    </p>
+    <p className="auth-demo-notice">{DEMO_NOTICE_TEXT}</p>
   );
 }
 
