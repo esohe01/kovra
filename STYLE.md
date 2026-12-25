@@ -76,7 +76,7 @@ Keep running text under ~65 characters per line.
 
 ## 5. Landing page sections (in order)
 1. **Nav**: logo, Accounts, Payments, Cards, Business, Log in, **Open an account** (pill). Becomes a menu sheet on mobile.
-2. **Hero**: headline, one supporting line, two buttons (Open an account, See how it works), the floating card visual, a four-stat strip underneath (e.g. 24/7 support, 0 hidden fees, instant transfers, NDIC insured). Stats marked `TODO-LEGAL` until verified.
+2. **Hero**: headline, one supporting line, two buttons (Open an account, See how it works), the floating card visual, a four-stat strip underneath (e.g. 24/7 support, 0 hidden fees, instant transfers, deposits insured). Stats marked `TODO-LEGAL` until verified.
 3. **Products**: Accounts, Payments, Cards, Savings (4 items, icon + one line each).
 4. **How it works**: a real sequence of three steps (Sign up with your phone → Verify → Start sending). Numbering is allowed here because the order matters.
 5. **Security and trust**: what the bank does to protect money, licence and insurance lines, 2FA explanation.
@@ -152,7 +152,7 @@ Rules
 ## 10. Copy rules
 - Plain, short sentences. Say what a button does ("Send money", "Open an account").
 - Errors say what went wrong and how to fix it. No apologies, no jargon.
-- No invented regulatory claims. Anything legal, licence, insurance or rate related is marked `TODO-LEGAL` in a code comment and shown with obviously fake placeholder text such as "Licensed by CBN (licence no. pending)".
+- No invented regulatory claims. Anything legal, licence, insurance or rate related is marked `TODO-LEGAL` in a code comment and shown with obviously fake placeholder text such as "Licensed by [regulator] (licence no. pending)".
 - No lorem ipsum anywhere.
 
 ## 11. Accessibility baseline
