@@ -1,4 +1,5 @@
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 
 export function MobileMenu({ links }: { links: { label: string; href: string }[] }) {
   return (
@@ -10,8 +11,8 @@ export function MobileMenu({ links }: { links: { label: string; href: string }[]
       </summary>
       <div className="mk-menu-sheet">
         {links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
-        <button className="mk-login" disabled>Log in</button>
-        <a className="mk-button mk-button-primary" href="#get-started">Open an account</a>
+        <Link className="mk-login" href="/sign-in">Log in</Link>
+        <Link className="mk-button mk-button-primary" href="/sign-up">Open an account</Link>
       </div>
     </details>
   );

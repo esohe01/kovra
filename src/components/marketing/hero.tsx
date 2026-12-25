@@ -19,7 +19,7 @@ export function Hero() {
             actions={
               <div className="mk-actions">
                 <Link
-                  href="#get-started"
+                  href="/sign-up"
                   className="mk-button mk-button-primary"
                 >
                   Open an account
