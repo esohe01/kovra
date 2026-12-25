@@ -1,13 +1,13 @@
-import { formatNaira } from "@/lib/money";
+import { formatMoney } from "@/lib/money";
 import { PaymentCard } from "./payment-card";
 import { PreviewBalance, PreviewBars } from "./preview-motion";
 import { FadeIn, SurfaceCrossfade } from "./section-motion";
 
 const bars = [46, 68, 38, 82, 57, 93, 64];
 const activity = [
-  { label: "Incoming transfer", amount: 8500000 },
-  { label: "Card payment", amount: -2400000 },
-  { label: "Savings deposit", amount: -5000000 },
+  { label: "Incoming transfer", amount: 85000 },
+  { label: "Card payment", amount: -24000 },
+  { label: "Savings deposit", amount: -50000 },
 ];
 
 export function DashboardPreview() {
@@ -17,14 +17,14 @@ export function DashboardPreview() {
       <div className="mk-wrap">
         <FadeIn className="mk-section-heading">
           <span className="mk-eyebrow">Account preview · sample</span>
-          <h2>See every naira.</h2>
+          <h2>See every dollar.</h2>
           <p>Balance, cards and recent activity in a single view.</p>
         </FadeIn>
         <div className="mk-preview-grid">
           <FadeIn>
             <div className="mk-preview-balance">
               <span className="mk-eyebrow">Available balance</span>
-              <PreviewBalance kobo={245032000} />
+              <PreviewBalance minorUnits={2450320} />
             </div>
           </FadeIn>
           <FadeIn delay={0.06}>
@@ -51,7 +51,7 @@ export function DashboardPreview() {
                   <li key={item.label}>
                     <span>{item.label}</span>
                     <strong className="money">
-                      {formatNaira(item.amount)}
+                      {formatMoney(item.amount)}
                     </strong>
                   </li>
                 ))}

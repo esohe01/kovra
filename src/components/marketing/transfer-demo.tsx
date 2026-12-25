@@ -1,4 +1,4 @@
-import { formatNaira } from "@/lib/money";
+import { formatMoney } from "@/lib/money";
 import { TransferPill } from "./transfer-pill";
 
 export function TransferDemo() {
@@ -11,7 +11,7 @@ export function TransferDemo() {
             <h2>Try the transfer flow.</h2>
             <p>Static example. No money is sent.</p>
           </div>
-          <TransferPill amount={formatNaira(2400000)} />
+          <TransferPill amount={formatMoney(24000)} />
         </div>
       </div>
     </section>

@@ -18,7 +18,7 @@ export function SiteFooter() {
           </div>
           <div>
             <h2>Legal information</h2>
-            <p>Licence line · TODO-LEGAL pending</p>
+            <p>Licensed by [regulator] · TODO-LEGAL</p>
             <p>Privacy policy · TODO-LEGAL pending</p>
             <p>Address · TODO-LEGAL pending</p>
           </div>

@@ -1,7 +1,7 @@
-// TODO-LEGAL: All licence, insurance and protection wording requires approval.
+// TODO-LEGAL: All licence and protection wording requires approval.
 const items = [
-  { title: "Licence", copy: "Licence details · TODO-LEGAL pending" },
-  { title: "Deposit insurance", copy: "Coverage wording · TODO-LEGAL pending" },
+  { title: "Licence", copy: "Licensed by [regulator] · TODO-LEGAL" },
+  { title: "Deposit protection", copy: "Coverage details · TODO-LEGAL" },
   { title: "Account protection", copy: "Protection information · TODO-LEGAL pending" },
 ];
 

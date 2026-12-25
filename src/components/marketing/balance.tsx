@@ -1,4 +1,4 @@
-import { formatNaira } from "@/lib/money";
+import { formatMoney } from "@/lib/money";
 import { FadeIn, SurfaceCrossfade } from "./section-motion";
 
 export function BalanceSection() {
@@ -16,7 +16,7 @@ export function BalanceSection() {
         <FadeIn delay={0.2}>
           <div className="mk-balance-card">
             <span className="mk-eyebrow">Sample available balance</span>
-            <strong className="money">{formatNaira(245032000)}</strong>
+            <strong className="money">{formatMoney(2450320)}</strong>
             <div className="mk-balance-actions">
               {["Send", "Save", "Request"].map((action) => (
                 <span key={action}>{action}</span>

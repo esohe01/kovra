@@ -3,13 +3,13 @@
 import { m as motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { motionTokens } from "@/config/motion";
-import { formatNaira } from "@/lib/money";
+import { formatMoney } from "@/lib/money";
 
-export function PreviewBalance({ kobo }: { kobo: number }) {
+export function PreviewBalance({ minorUnits }: { minorUnits: number }) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
   const reduceMotion = useReducedMotion();
-  const [value, setValue] = useState(kobo);
+  const [value, setValue] = useState(minorUnits);
 
   useEffect(() => {
     if (!inView || reduceMotion) return;
@@ -21,17 +21,17 @@ export function PreviewBalance({ kobo }: { kobo: number }) {
         (now - started) / (motionTokens.balance * 1000),
         1,
       );
-      setValue(Math.round(kobo * progress));
+      setValue(Math.round(minorUnits * progress));
       if (progress < 1) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [inView, kobo, reduceMotion]);
+  }, [inView, minorUnits, reduceMotion]);
 
   return (
     <strong ref={ref} className="money">
-      <span aria-hidden="true">{formatNaira(reduceMotion ? kobo : value)}</span>
-      <span className="sr-only">{formatNaira(kobo)}</span>
+      <span aria-hidden="true">{formatMoney(reduceMotion ? minorUnits : value)}</span>
+      <span className="sr-only">{formatMoney(minorUnits)}</span>
     </strong>
   );
 }

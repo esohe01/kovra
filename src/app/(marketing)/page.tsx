@@ -8,10 +8,17 @@ export const metadata: Metadata = {
   description:
     "Explore the " +
     brand.name +
-    " banking concept, including accounts, payments, cards and savings.",
+    " banking concept, including sample " +
+    brand.currency +
+    " balances, payments, cards and savings.",
   openGraph: {
     title: brand.name + " | " + brand.tagline,
-    description: "Explore the " + brand.name + " banking concept.",
+    description:
+      "Explore sample " +
+      brand.currency +
+      " balances and digital banking tools from " +
+      brand.name +
+      ".",
     url: "/",
     type: "website",
     images: [

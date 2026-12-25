@@ -1,5 +1,5 @@
 const steps = [
-  { title: "Sign up with your phone", copy: "Start with your Nigerian phone number." },
+  { title: "Sign up with your phone", copy: "Choose a country code and enter your phone number." },
   { title: "Verify", copy: "Follow the verification steps when account opening is available." },
   { title: "Start sending", copy: "Explore payments and savings from your account." },
 ];

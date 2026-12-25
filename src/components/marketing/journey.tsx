@@ -1,4 +1,4 @@
-import { formatNaira } from "@/lib/money";
+import { formatMoney } from "@/lib/money";
 
 export function Journey() {
   return (
@@ -18,7 +18,7 @@ export function Journey() {
           <div>
             <span className="mk-eyebrow">Sample confirmation</span>
             <h3>Settled.</h3>
-            <strong className="money">{formatNaira(15000000)}</strong>
+            <strong className="money">{formatMoney(150000)}</strong>
             {/* TODO-LEGAL: Transfer timing requires verification. */}
             <p>Timing · TODO-LEGAL pending</p>
           </div>
