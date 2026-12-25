@@ -3,15 +3,18 @@
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { brand } from "@/config/brand";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { isValidNigerianPhone } from "@/lib/nigerian-phone";
+import { normalizePhone, type CountryCode } from "@/lib/phone";
+import { PhoneInput } from "./phone-input";
 
 export function SignInForm() {
   const router = useRouter();
   const phoneRef = useRef<HTMLInputElement>(null);
   const passcodeRef = useRef<HTMLInputElement>(null);
   const [phone, setPhone] = useState("");
+  const [country, setCountry] = useState<CountryCode>(brand.defaultPhoneCountry);
   const [passcode, setPasscode] = useState("");
   const [errors, setErrors] = useState<{ phone?: string; passcode?: string }>({});
   const [formError, setFormError] = useState("");
@@ -20,8 +23,10 @@ export function SignInForm() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors: typeof errors = {};
-    if (!phone.trim()) nextErrors.phone = "Enter your Nigerian phone number.";
-    else if (!isValidNigerianPhone(phone)) nextErrors.phone = "Enter a valid Nigerian mobile number.";
+    const normalizedPhone = normalizePhone(phone, country);
+    if (!phone.trim()) nextErrors.phone = "Enter your phone number.";
+    else if (!normalizedPhone)
+      nextErrors.phone = "Enter a valid phone number for the selected country.";
     if (!/^\d{6}$/.test(passcode)) nextErrors.passcode = "Enter your six-digit passcode.";
     setErrors(nextErrors);
     setFormError("");
@@ -33,8 +38,10 @@ export function SignInForm() {
       passcodeRef.current?.focus();
       return;
     }
+    if (!normalizedPhone) return;
 
     setLoading(true);
+    setPhone(normalizedPhone);
     try {
       // Credentials stay in this browser; the mock server receives only a flow label.
       const response = await fetch("/api/auth/start", {
@@ -53,16 +60,12 @@ export function SignInForm() {
 
   return (
     <form className="auth-form" onSubmit={submit} noValidate>
-      <Input
+      <PhoneInput
         ref={phoneRef}
-        label="Nigerian phone number"
-        name="phone"
-        type="tel"
-        placeholder="0803 000 0000"
-        autoComplete="tel-national"
-        inputMode="tel"
+        country={country}
+        onCountryChange={setCountry}
         value={phone}
-        onChange={(event) => setPhone(event.currentTarget.value)}
+        onChange={setPhone}
         error={errors.phone}
         loading={loading}
       />

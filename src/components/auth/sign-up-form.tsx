@@ -3,9 +3,11 @@
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { brand } from "@/config/brand";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { isValidNigerianPhone } from "@/lib/nigerian-phone";
+import { normalizePhone, type CountryCode } from "@/lib/phone";
+import { PhoneInput } from "./phone-input";
 
 export function SignUpForm() {
   const router = useRouter();
@@ -13,6 +15,7 @@ export function SignUpForm() {
   const phoneRef = useRef<HTMLInputElement>(null);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [country, setCountry] = useState<CountryCode>(brand.defaultPhoneCountry);
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -20,11 +23,12 @@ export function SignUpForm() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors: typeof errors = {};
+    const normalizedPhone = normalizePhone(phone, country);
     if (name.trim().split(/\s+/).filter(Boolean).length < 2)
       nextErrors.name = "Enter your first and last name.";
-    if (!phone.trim()) nextErrors.phone = "Enter your Nigerian phone number.";
-    else if (!isValidNigerianPhone(phone))
-      nextErrors.phone = "Enter a valid Nigerian mobile number, such as 0803 000 0000.";
+    if (!phone.trim()) nextErrors.phone = "Enter your phone number.";
+    else if (!normalizedPhone)
+      nextErrors.phone = "Enter a valid phone number for the selected country.";
     setErrors(nextErrors);
     setFormError("");
     if (nextErrors.name) {
@@ -35,8 +39,10 @@ export function SignUpForm() {
       phoneRef.current?.focus();
       return;
     }
+    if (!normalizedPhone) return;
 
     setLoading(true);
+    setPhone(normalizedPhone);
     try {
       // Form values stay in this browser. The mock server receives only a flow label.
       const response = await fetch("/api/auth/start", {
@@ -67,20 +73,15 @@ export function SignUpForm() {
         error={errors.name}
         loading={loading}
       />
-      <Input
+      <PhoneInput
         ref={phoneRef}
-        label="Nigerian phone number"
-        name="phone"
-        type="tel"
-        placeholder="0803 000 0000"
-        autoComplete="tel-national"
-        inputMode="tel"
+        country={country}
+        onCountryChange={setCountry}
         value={phone}
-        onChange={(event) => setPhone(event.currentTarget.value)}
+        onChange={setPhone}
         error={errors.phone}
         loading={loading}
       />
-      <p className="auth-hint">Use a number starting with 0, +234 or the 10-digit mobile number.</p>
       {formError && <p className="auth-form-error" role="alert">{formError}</p>}
       <Button type="submit" loading={loading} className="auth-submit">Continue</Button>
       <p className="auth-switch">Already have a demo account? <Link href="/sign-in">Log in</Link></p>
