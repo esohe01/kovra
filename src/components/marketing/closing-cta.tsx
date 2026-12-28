@@ -32,6 +32,7 @@ export function ClosingCta() {
       <MotionLink
         className="mk-button mk-button-primary"
         href="/sign-up"
+        tabIndex={0}
         whileHover={reduceMotion ? undefined : { scale: 1.02 }}
         whileTap={reduceMotion ? undefined : { scale: motionTokens.pressScale }}
         transition={{

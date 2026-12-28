@@ -41,6 +41,7 @@ export function TransferPill({ amount }: { amount: string }) {
         <motion.button
           type="button"
           className="mk-transfer-pill"
+          tabIndex={0}
           animate={{
             scale:
               stage === "press" && !reduceMotion ? motionTokens.pressScale : 1,
