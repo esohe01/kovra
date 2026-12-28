@@ -1,4 +1,4 @@
-import { formatNaira } from "@/lib/money";
+import { formatMoney } from "@/lib/money";
 
 export function ProductTour() {
   return (
@@ -18,8 +18,8 @@ export function ProductTour() {
               <span className="mk-eyebrow">Track</span>
               <h3>See the full picture.</h3>
               <p>Sample activity brings your recent movements together.</p>
-              <div className="mk-tour-row"><span>Transfer</span><strong className="money">{formatNaira(15000000)}</strong></div>
-              <div className="mk-tour-row"><span>Savings goal · Rent</span><strong className="money">{formatNaira(5000000)}</strong></div>
+              <div className="mk-tour-row"><span>Transfer</span><strong className="money">{formatMoney(150000)}</strong></div>
+              <div className="mk-tour-row"><span>Savings goal · Rent</span><strong className="money">{formatMoney(50000)}</strong></div>
             </div>
           </div>
         </div>

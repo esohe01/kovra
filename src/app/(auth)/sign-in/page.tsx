@@ -9,7 +9,7 @@ export default async function SignInPage() {
     <AuthPage
       eyebrow="Welcome back"
       title="Log in to the demo."
-      description="Enter any valid Nigerian mobile number and six-digit passcode to start the mock OTP step."
+      description="Enter a phone number and six-digit passcode to start the mock OTP step."
     >
       <SignInForm />
     </AuthPage>

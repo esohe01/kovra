@@ -9,7 +9,7 @@ export default async function SignUpPage() {
     <AuthPage
       eyebrow="Open your account"
       title="Start with your details."
-      description="Enter a name and Nigerian mobile number to continue through this mock sign-up."
+      description="Enter a name and phone number to continue through this mock sign-up."
     >
       <SignUpForm />
     </AuthPage>

@@ -32,13 +32,13 @@ Durations are targets to tune on a real phone. Copy is placeholder and editable.
 ### Scene 2: Switch to light, balance card
 - Theme cross-fade dark → off-white (400ms).
 - Headline "All your money, one place." appears first, then a white balance card settles up and in, trailing the headline by about 200ms.
-- Card shows an example balance (₦ 2,450,320.00) with three actions: Send, Save, Request.
+- Card shows an example balance ($24,503.20) with three actions: Send, Save, Request.
 
 ### Scene 3: Product tour on the dark stage (the showpiece)
 - A rounded dark stage opens inside the light page. Headline "Send. Save. Spend. Track." sits above a glowing horizontal progress rule.
 - The stage steps through four moments. Each holds 1 to 1.5s so it can be read:
-  1. **Send**: ₦ 150,000.00 to a saved contact
-  2. **Save**: ₦ 50,000.00 moves into a goal ("Rent")
+  1. **Send**: $1,500.00 to a saved contact
+  2. **Save**: $500.00 moves into a goal ("Rent")
   3. **Spend**: a card payment appears in a list
   4. **Track**: a mini chart draws and the balance updates
 - A left rail (Send, Save, Spend, Track) lights up in step. Active item gains brightness and weight, low overshoot.
@@ -48,7 +48,7 @@ Durations are targets to tune on a real phone. Copy is placeholder and editable.
 
 ### Scene 4: Counter beat
 - Large readout over a horizon glow. Headline "One flow, start to finish."
-- A big naira figure rolls from one value to another with cross-faded digits and a gentle horizontal sheen. 300 to 500ms between headline and numbers.
+- A big dollar figure rolls from one value to another with cross-faded digits and a gentle horizontal sheen. 300 to 500ms between headline and numbers.
 
 ### Scene 5: From sent to settled (guided journey)
 - A pointer glides along a curved path: amount sent → transfer network node → radial gauge showing transfer time in seconds → Settled screen.
@@ -57,7 +57,7 @@ Durations are targets to tune on a real phone. Copy is placeholder and editable.
 - The "pointer" is a drawn element, not the user's real cursor. On touch devices it still plays.
 
 ### Scene 6: Light dashboard preview
-- Surface wipes back to light. Headline "See every naira."
+- Surface wipes back to light. Headline "See every dollar."
 - Widgets lift in with 60 to 120ms stagger: balance, card previews, cash-flow bars, recent activity rows.
 - Bars grow from the baseline, balance counts up.
 
@@ -66,7 +66,7 @@ Durations are targets to tune on a real phone. Copy is placeholder and editable.
 - Rows enter with 120 to 180ms stagger. Floating angled card on the right with a radial halo and gentle parallax.
 
 ### Scene 8: Try it (transfer pill)
-- A centered dark widget shows a sample transfer. A drawn pointer arrives, hovers, then presses the "Send ₦ 24,000" pill.
+- A centered dark widget shows a sample transfer. A drawn pointer arrives, hovers, then presses the "Send $240.00" pill.
 - Press feedback: scale to 0.97 for 120ms. Then the widget collapses and a status line updates to "Sent. Settled in 2 seconds." (demo copy).
 - Visitors can also click it themselves. Nothing real is sent, label it a demo.
 

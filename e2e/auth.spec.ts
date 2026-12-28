@@ -3,7 +3,8 @@ import { expect, test } from "@playwright/test";
 test("sign-up, verify and create a demo session", async ({ page }) => {
   await page.goto("/sign-up");
   await page.getByLabel("Full name").fill("Demo User");
-  await page.getByLabel("Nigerian phone number").fill("08030000000");
+  await expect(page.getByLabel("Country code")).toHaveValue("US");
+  await page.getByLabel("Phone number").fill("415 555 2671");
   await page.getByRole("button", { name: "Continue" }).click();
 
   await expect(page).toHaveURL(/\/verify$/);
@@ -17,6 +18,15 @@ test("sign-up, verify and create a demo session", async ({ page }) => {
 
   await expect(page).toHaveURL(/\/dashboard$/);
   await expect(page.getByRole("heading", { name: "Welcome, Demo User" })).toBeVisible();
+});
+
+test("sign-in accepts the selected country calling code", async ({ page }) => {
+  await page.goto("/sign-in");
+  await page.getByLabel("Country code").selectOption("GB");
+  await page.getByLabel("Phone number").fill("020 7946 0958");
+  await page.getByLabel("Six-digit passcode").fill("246810");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page).toHaveURL(/\/verify$/);
 });
 
 test("signed-out dashboard visits redirect to sign-in", async ({ page }) => {

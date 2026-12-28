@@ -9,7 +9,7 @@ export function Hero() {
       <div className="mk-wrap">
         <div className="mk-hero-grid">
           <HeroSequence
-            eyebrow={<span className="mk-eyebrow">Banking for Nigeria</span>}
+            eyebrow={<span className="mk-eyebrow">Everyday digital banking</span>}
             headline={<h1>{brand.tagline}</h1>}
             supportingCopy={
               <p>

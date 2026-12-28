@@ -10,7 +10,7 @@ import { Modal } from "@/components/ui/modal";
 import { OtpInput } from "@/components/ui/otp-input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Toast } from "@/components/ui/toast";
-import { formatNaira } from "@/lib/money";
+import { formatMoney } from "@/lib/money";
 
 const states = [
   "default",
@@ -54,7 +54,7 @@ export function KitExamples() {
       <header className="kit-header">
         <h1>Component kit</h1>
         <p>Foundation components and interaction states.</p>
-        <p className="money kit-figure">{formatNaira(245032000)}</p>
+        <p className="money kit-figure">{formatMoney(2450320)}</p>
       </header>
 
       <section>
