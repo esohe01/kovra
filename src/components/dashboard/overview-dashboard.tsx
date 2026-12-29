@@ -6,6 +6,7 @@ import { Modal } from "@/components/ui/modal";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { formatMoney } from "@/lib/money";
+import { formatDate, formatTime } from "@/lib/dates";
 import { filterTransactionsByRange, getMoneyFlowTotals, type MockTransaction, type TransactionRange } from "@/mock/transactions";
 import type { MockAccount } from "@/mock/accounts";
 import type { MockCard } from "@/mock/cards";
@@ -159,7 +160,7 @@ export function OverviewDashboard({ today, nowMs }: { today: string; nowMs: numb
       <section className="dash-balance-card" aria-labelledby="balance-title">
         <div className="dash-balance-top"><div><p id="balance-title">Total balance</p><p className="dash-account-caption">Everyday account · {data.account.currency}</p></div><button className="dash-eye-button" type="button" aria-label={balanceVisible ? "Hide balance" : "Show balance"} aria-pressed={!balanceVisible} onClick={() => setBalanceVisible((visible) => !visible)}>{balanceVisible ? "Hide" : "Show"}</button></div>
         <p className="dash-balance-amount money" aria-live="polite">{shownMoney(animatedBalance, balanceVisible, data.account.currency)}</p>
-        <div className="dash-balance-bottom"><span>Account · {data.account.accountNumber}</span><button type="button" onClick={() => void copyAccountNumber()}>{copied ? "Copied" : "Copy number"}</button><span className="dash-updated">Updated {new Date(data.account.updatedAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "UTC" })} UTC</span></div>
+        <div className="dash-balance-bottom"><span>Account · {data.account.accountNumber}</span><button type="button" onClick={() => void copyAccountNumber()}>{copied ? "Copied" : "Copy number"}</button><span className="dash-updated">Updated {formatTime(data.account.updatedAt)} UTC</span></div>
       </section>
 
       <section className="dash-quick-actions" aria-label="Quick actions">
@@ -175,7 +176,7 @@ export function OverviewDashboard({ today, nowMs }: { today: string; nowMs: numb
 
       <div className="dash-lower-grid">
         <section className="dash-card dash-transactions" aria-labelledby="transactions-title"><div className="dash-section-heading"><div><p className="dash-eyebrow">Latest activity</p><h2 id="transactions-title">Recent transactions</h2></div><Link href="/transactions" className="dash-text-link">View all</Link></div>
-          <ul className="dash-transaction-list">{displayedTransactions.map((transaction, index) => <li key={transaction.id} style={{ "--row-index": index } as CSSProperties}><span className="dash-transaction-icon" aria-hidden="true">{transaction.direction === "in" ? "↓" : "↗"}</span><span className="dash-transaction-title"><strong>{transaction.title}</strong><small>{transaction.category} · {new Date(transaction.occurredAt).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}</small></span><span className={`dash-transaction-amount money ${transaction.direction === "in" ? "is-in" : ""}`}>{transaction.direction === "in" ? "+" : "−"}{shownMoney(transaction.amountMinor, balanceVisible)}</span></li>)}</ul>
+          <ul className="dash-transaction-list">{displayedTransactions.map((transaction, index) => <li key={transaction.id} style={{ "--row-index": index } as CSSProperties}><span className="dash-transaction-icon" aria-hidden="true">{transaction.direction === "in" ? "↓" : "↗"}</span><span className="dash-transaction-title"><strong>{transaction.title}</strong><small>{transaction.category} · {formatDate(transaction.occurredAt)}</small></span><span className={`dash-transaction-amount money ${transaction.direction === "in" ? "is-in" : ""}`}>{transaction.direction === "in" ? "+" : "−"}{shownMoney(transaction.amountMinor, balanceVisible)}</span></li>)}</ul>
         </section>
 
         <section className="dash-card dash-side-stack" aria-labelledby="cards-title"><div className="dash-section-heading"><div><p className="dash-eyebrow">Ready when you are</p><h2 id="cards-title">Your cards</h2></div><Link href="/cards" className="dash-text-link">See cards</Link></div>
