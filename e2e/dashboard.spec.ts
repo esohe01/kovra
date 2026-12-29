@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 test("sign in, view overview, change range, hide balance and check responsive layouts", async ({ page }, testInfo) => {
+  const browserErrors: string[] = [];
+  page.on("console", (message) => { if (message.type() === "error") browserErrors.push(message.text()); });
+  page.on("pageerror", (error) => browserErrors.push(error.message));
   await page.goto("/sign-in");
   await page.getByLabel("Country code").selectOption("US");
   await page.getByLabel("Phone number").fill("415 555 2671");
@@ -37,4 +40,5 @@ test("sign in, view overview, change range, hide balance and check responsive la
     }));
     expect(clipped, `clipped heading at ${width}px`).toBe(false);
   }
+  expect(browserErrors).toEqual([]);
 });
