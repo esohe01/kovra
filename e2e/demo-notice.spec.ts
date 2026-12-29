@@ -29,7 +29,7 @@ test("demo notice is visible on every auth page and the dashboard placeholder", 
   const complete = await page.request.post("/api/auth/complete-sign-up");
   expect(complete.ok()).toBeTruthy();
   await page.goto("/dashboard");
-  await expect(page.getByRole("heading", { name: "Welcome, Demo User" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Good afternoon, Demo User" })).toBeVisible();
   await expectDemoNotice(page);
 
   const signOut = await page.request.post("/api/auth/sign-out");
