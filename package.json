@@ -12,9 +12,16 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --experimental-strip-types src/lib/db/migrate.ts",
+    "db:seed": "node --experimental-strip-types src/lib/db/seed.ts",
+    "test:ledger": "vitest run src/lib/ledger/ledger.test.ts"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@neondatabase/serverless": "^1.2.2",
+    "drizzle-orm": "^0.45.4",
     "framer-motion": "^15.0.3",
     "libphonenumber-js": "^1.13.19",
     "lucide-react": "^1.94.0",
@@ -28,6 +35,7 @@
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "prettier": "^3.10.3",
