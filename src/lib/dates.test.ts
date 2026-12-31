@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDate } from "./dates";
+import { formatDate, formatTime } from "./dates";
 
 describe("formatDate", () => {
   it("formats dates in the configured UTC time zone", () => {
@@ -10,5 +10,15 @@ describe("formatDate", () => {
 
   it("rejects invalid dates", () => {
     expect(() => formatDate("invalid")).toThrow(RangeError);
+  });
+});
+
+describe("formatTime", () => {
+  it("formats time in the configured UTC time zone", () => {
+    expect(formatTime("2026-12-28T15:20:00Z")).toBe("3:20 PM");
+  });
+
+  it("rejects invalid times", () => {
+    expect(() => formatTime("invalid")).toThrow(RangeError);
   });
 });

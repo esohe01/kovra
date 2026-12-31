@@ -17,7 +17,7 @@ test("sign-up, verify and create a demo session", async ({ page }) => {
   await page.getByRole("button", { name: "Finish sign-up" }).click();
 
   await expect(page).toHaveURL(/\/dashboard$/);
-  await expect(page.getByRole("heading", { name: "Welcome, Demo User" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Good afternoon, Demo User" })).toBeVisible();
 });
 
 test("sign-in accepts the selected country calling code", async ({ page }) => {
