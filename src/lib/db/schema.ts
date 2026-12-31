@@ -1,4 +1,4 @@
-import { pgTable, text, integer, bigint, timestamp, boolean, uniqueIndex, index, check } from "drizzle-orm/pg-core";
+import { pgTable, text, bigint, timestamp, uniqueIndex, index, check } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 
 const id = () => text("id").primaryKey();

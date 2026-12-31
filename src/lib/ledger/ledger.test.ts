@@ -29,7 +29,7 @@ async function fundedPair(amount = 1000n) {
 
 describe("PGlite double-entry ledger", () => {
   it("keeps all ledger entries balanced per currency", async () => {
-    const { a, b, bank } = await fundedPair();
+    const { a, b } = await fundedPair();
     await postTransfer(db, a.id, b.id, 300n, "balanced-transfer");
     const result = await client.query<{ currency: string; total: string }>("select currency, sum(amount_minor)::text as total from ledger_entries group by currency");
     expect(result.rows.every((row) => BigInt(row.total) === 0n)).toBe(true);

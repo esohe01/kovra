@@ -1,9 +1,10 @@
 import { and, eq, gte, sql } from "drizzle-orm";
+import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { accounts, ledgerEntries, transfers } from "../db/schema";
+import type * as schema from "../db/schema";
 
-type Database = ReturnType<typeof import("../db/client").getDatabase>;
-type Transaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
-type Db = Database | Transaction;
+type DrizzlePostgres = PgDatabase<PgQueryResultHKT, typeof schema>;
+type Db = DrizzlePostgres;
 const newId = () => crypto.randomUUID();
 const asMinor = (value: bigint | number | string) => BigInt(value);
 
@@ -19,7 +20,7 @@ export async function getBalance(db: Db, accountId: string): Promise<bigint> {
   return BigInt(row.balance);
 }
 
-export async function postTransfer(db: Database, fromAccountId: string, toAccountId: string, amountMinor: bigint | number, idempotencyKey: string, options: { description?: string; beforeCredit?: () => void } = {}) {
+export async function postTransfer(db: DrizzlePostgres, fromAccountId: string, toAccountId: string, amountMinor: bigint | number, idempotencyKey: string, options: { description?: string; beforeCredit?: () => void } = {}) {
   const amount = typeof amountMinor === "number" ? BigInt(Number.isSafeInteger(amountMinor) ? amountMinor : (() => { throw new RangeError("Amount must be a safe integer."); })()) : amountMinor;
   if (amount <= 0n) throw new Error("Transfer amount must be positive.");
   if (fromAccountId === toAccountId) throw new Error("Transfer accounts must be different.");
@@ -51,7 +52,7 @@ export async function listEntries(db: Db, accountId: string, limit = 100) {
   return db.select().from(ledgerEntries).where(eq(ledgerEntries.accountId, accountId)).orderBy(sql`${ledgerEntries.createdAt} desc`).limit(safeLimit);
 }
 
-export async function addTestFunds(db: Database, accountId: string, amountMinor: bigint | number, idempotencyKey: string, dailyCapMinor: bigint = 500_000n) {
+export async function addTestFunds(db: DrizzlePostgres, accountId: string, amountMinor: bigint | number, idempotencyKey: string, dailyCapMinor: bigint = 500_000n) {
   const amount = typeof amountMinor === "number" ? BigInt(amountMinor) : amountMinor;
   if (amount <= 0n) throw new Error("Test-fund amount must be positive.");
   const account = (await db.select().from(accounts).where(eq(accounts.id, accountId)).limit(1))[0];
